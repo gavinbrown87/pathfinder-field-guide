@@ -142,44 +142,44 @@ h1,h2,h3,.hero h1{font-family:"Playfair Display",serif!important}
 .stage{background:repeating-linear-gradient(45deg,#f3f1e6,#f3f1e6 10px,#efede1 10px,#efede1 20px);border:1px solid var(--line);border-radius:12px;padding:18px;overflow:hidden}
 #previewScaler{transform-origin:top left;margin:0 auto}
 
-/* ---- the tent (used on screen preview + in print) ---- */
+/* ---- the card (monochrome: the only color comes from the uploaded logo) ---- */
 .tent{width:11in;height:8.5in;display:flex;flex-direction:column;background:#fff;overflow:hidden;position:relative}
 .tent__half{flex:0 0 4.25in;height:4.25in;box-sizing:border-box;position:relative;overflow:hidden}
-.tent__back{background:#fff;transform:rotate(180deg);padding:.3in .45in;border-bottom:1.5px dashed #c7c0ad}
-.tent__front{background:var(--paper);padding:.35in .5in;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.foldtag{position:absolute;left:50%;top:4.25in;transform:translate(-50%,-50%);background:#fff;font-family:"Carlito",sans-serif;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#b4ac97;padding:0 8px}
-.tent__front .flogo{max-height:1in;max-width:4.4in;object-fit:contain;margin-bottom:.16in}
-.tent__front .nm{font-family:"Playfair Display",serif;font-weight:700;font-size:64px;line-height:1.02;color:var(--ink);word-break:break-word}
-.tent__front .nm.long{font-size:46px}
-.tent__front .nm.xlong{font-size:34px}
-.tent__front .pos{font-family:"Playfair Display",serif;font-style:italic;font-size:27px;color:var(--pine);margin-top:12px}
-.tent__front .rule{width:72px;height:3px;background:var(--trail);border-radius:2px;margin:16px 0 0}
-.tent__front .org{font-family:"Playfair Display SC",serif;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--stone);margin-top:14px}
+.tent__back{background:#fff;transform:rotate(180deg);padding:.3in .45in;border-bottom:1.5px dashed #bbb}
+.tent__front{background:#fff;padding:.3in .5in;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.foldtag{position:absolute;left:50%;top:4.25in;transform:translate(-50%,-50%);background:#fff;font-family:"Carlito",sans-serif;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#aaa;padding:0 8px}
+.tent__front .flogo{max-height:1.55in;max-width:6.8in;object-fit:contain;margin-bottom:.16in}
+.tent__front .nm{font-family:"Playfair Display",serif;font-weight:700;font-size:60px;line-height:1.02;color:#111;word-break:break-word}
+.tent__front .nm.long{font-size:44px}
+.tent__front .nm.xlong{font-size:33px}
+.tent__front .pos{font-family:"Playfair Display",serif;font-style:italic;font-size:25px;color:#333;margin-top:10px}
+.tent__front .rule{width:70px;height:2px;background:#111;border-radius:2px;margin:13px 0 0}
+.tent__front .org{font-family:"Playfair Display SC",serif;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;color:#555;margin-top:12px}
 
-/* cheat sheet on the back */
+/* cheat sheet on the back (monochrome) */
 .cs{display:flex;flex-direction:column;height:100%}
-.cs__h{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:9px}
-.cs__h b{font-family:"Playfair Display",serif;font-size:21px;color:var(--ink)}
-.cs__h span{font-family:"Playfair Display SC",serif;letter-spacing:.12em;text-transform:uppercase;font-size:9.5px;color:var(--pine)}
+.cs__h{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:9px}
+.cs__h b{font-family:"Playfair Display",serif;font-size:21px;color:#111}
+.cs__h span{font-family:"Playfair Display SC",serif;letter-spacing:.12em;text-transform:uppercase;font-size:9.5px;color:#666}
 .cs__cols{display:grid;grid-template-columns:1fr 1.08fr;gap:20px;flex:1;min-height:0}
-.cs h4{font-family:"Carlito",sans-serif;font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--pine);margin:0 0 5px}
-.cs ol{margin:0 0 9px;padding:0 0 0 2px;list-style:none;counter-reset:s;font-size:10.5px;line-height:1.34;color:var(--ink)}
+.cs h4{font-family:"Carlito",sans-serif;font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#111;margin:0 0 5px}
+.cs ol{margin:0 0 9px;padding:0 0 0 2px;list-style:none;counter-reset:s;font-size:10.5px;line-height:1.34;color:#222}
 .cs ol li{counter-increment:s;padding-left:19px;position:relative;margin-bottom:2px}
-.cs ol li::before{content:counter(s);position:absolute;left:0;top:1px;width:14px;height:14px;border-radius:50%;background:var(--trail);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.cs ol li b{color:var(--pine)}
-.cs .short{font-size:10px;line-height:1.32;color:#33484B;background:#f4f1e6;border-radius:7px;padding:7px 9px;margin:0 0 9px}
-.cs .short b{color:var(--pine)}
-.cs ul{margin:0;padding:0;list-style:none;font-size:10.3px;line-height:1.32;color:var(--ink)}
+.cs ol li::before{content:counter(s);position:absolute;left:0;top:1px;width:14px;height:14px;border-radius:50%;background:#111;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cs ol li b{color:#000}
+.cs .short{font-size:10px;line-height:1.32;color:#222;background:#f0f0f0;border-radius:7px;padding:7px 9px;margin:0 0 9px}
+.cs .short b{color:#000}
+.cs ul{margin:0;padding:0;list-style:none;font-size:10.3px;line-height:1.32;color:#222}
 .cs ul li{padding-left:12px;position:relative;margin-bottom:3px}
-.cs ul li::before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%;background:var(--trail)}
-.cs ul li b{color:var(--pine)}
+.cs ul li::before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%;background:#111}
+.cs ul li b{color:#000}
 .cstab{width:100%;border-collapse:collapse;font-size:9.6px}
-.cstab th{text-align:left;font-family:"Carlito",sans-serif;font-weight:700;font-size:9px;color:var(--pine);border-bottom:1.5px solid var(--ink);padding:3px 4px}
-.cstab td{padding:3px 4px;border-bottom:1px solid var(--line);color:var(--ink)}
+.cstab th{text-align:left;font-family:"Carlito",sans-serif;font-weight:700;font-size:9px;color:#111;border-bottom:1.5px solid #111;padding:3px 4px}
+.cstab td{padding:3px 4px;border-bottom:1px solid #ddd;color:#222}
 .cstab td.c{text-align:center}
 .cstab tbody tr td:first-child{font-weight:700}
-.cs__note{font-size:8.6px;color:var(--stone);margin:5px 0 0}
-.cs__ft{font-family:"Playfair Display SC",serif;letter-spacing:.1em;text-transform:uppercase;font-size:8.5px;color:var(--stone);text-align:center;border-top:1px solid var(--line);margin-top:7px;padding-top:5px}
+.cs__note{font-size:8.6px;color:#666;margin:5px 0 0}
+.cs__ft{font-family:"Playfair Display SC",serif;letter-spacing:.1em;text-transform:uppercase;font-size:8.5px;color:#666;text-align:center;border-top:1px solid #ddd;margin-top:7px;padding-top:5px}
 
 #printarea{display:none}
 .sheetbox{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
