@@ -191,6 +191,9 @@ h1,h2,h3,.hero h1{font-family:"Playfair Display",serif!important}
 .sbtn--up:hover{background:#2f5a5a}
 .sheetmsg{font-size:13.5px;margin:11px 0 0;min-height:1px;line-height:1.45}
 .sheetmsg.ok{color:#2f6d4f;font-weight:700}.sheetmsg.err{color:#b4452f;font-weight:700}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+label.sbtn{display:inline-block;text-align:center}
+.pcount{font-family:"Carlito",sans-serif;font-size:13px;font-weight:700;color:var(--pine)}
 @media (max-width:560px){.mrow{grid-template-columns:1fr 1fr;gap:8px}.mrow .mrm{grid-column:1/-1;width:100%}.sheetbox__b .sbtn{flex:1}}
 
 @media print{
@@ -250,8 +253,8 @@ h1,h2,h3,.hero h1{font-family:"Playfair Display",serif!important}
       <div class="sheetbox__t">Have a whole board to add? Do it from a spreadsheet.</div>
       <div class="sheetbox__b">
         <button class="sbtn" id="tplBtn" type="button">&#8681;&nbsp; Download template</button>
-        <button class="sbtn sbtn--up" id="upBtn" type="button">&#8679;&nbsp; Upload filled-in file</button>
-        <input type="file" id="sheetFile" accept=".xlsx,.xls,.csv" hidden>
+        <label class="sbtn sbtn--up" id="upLbl" for="sheetFile" role="button" tabindex="0">&#8679;&nbsp; Upload filled-in file</label>
+        <input type="file" id="sheetFile" class="vh">
       </div>
       <div class="sheetmsg" id="sheetMsg">Download the template, type in every member&rsquo;s name and board position, save it, then upload it here &mdash; it builds a card for each one.</div>
     </div>
@@ -259,7 +262,7 @@ h1,h2,h3,.hero h1{font-family:"Playfair Display",serif!important}
 
   <div class="panel reveal">
     <div class="pvhead">
-      <h2>Preview</h2>
+      <h2>Preview <span class="pcount" id="pcount"></span></h2>
       <select id="psel" aria-label="Preview which member"></select>
     </div>
     <p class="hint">This is exactly what prints &mdash; front on the bottom half, cheat sheet on the top (upside-down on the flat sheet so it reads right-side-up once you fold).</p>
@@ -346,6 +349,8 @@ h1,h2,h3,.hero h1{font-family:"Playfair Display",serif!important}
     $('previewScaler').innerHTML=tentHTML(state.members[idx]);
     var pa=$('printarea');pa.innerHTML='';
     state.members.forEach(function(m){pa.insertAdjacentHTML('beforeend',tentHTML(m));});
+    var named=state.members.filter(function(m){return (m.name||'').trim();}).length;
+    var pc=$('pcount');if(pc)pc.textContent=named?('· '+named+(named===1?' card':' cards')):'';
     scalePreview();
   }
 
@@ -416,6 +421,7 @@ h1,h2,h3,.hero h1{font-family:"Playfair Display",serif!important}
       if(!members.length){msg.className='sheetmsg err';msg.textContent='No names found in that file. Make sure the Full Name column is filled in, then try again.';return;}
       state.members=members;save();renderRows();renderOutputs();
       msg.className='sheetmsg ok';msg.textContent='Loaded '+members.length+' member'+(members.length>1?'s':'')+'. Preview is below — click Print / Save as PDF when it looks right.';
+      try{var st=document.querySelector('.stage');if(st)st.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
     }
     function fail(){msg.className='sheetmsg err';msg.textContent='Could not read that file. Save it as .xlsx or .csv and try again.';}
     try{
@@ -469,8 +475,11 @@ h1,h2,h3,.hero h1{font-family:"Playfair Display",serif!important}
   });
   $('printBtn').addEventListener('click',function(){window.print();});
   $('tplBtn').addEventListener('click',downloadTemplate);
-  $('upBtn').addEventListener('click',function(){$('sheetFile').click();});
-  $('sheetFile').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(f)handleFile(f);this.value='';});
+  $('sheetFile').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0];
+    if(f){var m=$('sheetMsg');m.className='sheetmsg';m.textContent='Reading “'+f.name+'”…';handleFile(f);}
+    this.value='';
+  });
   window.addEventListener('resize',scalePreview);
 })();
 </script>
